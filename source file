@@ -1,0 +1,91 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: HomeScreen(),
+    );
+  }
+}
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  static const Color grey = Color(0xFFD9D9D9);
+  static const Color purple = Color(0xFF4A2C8F);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: grey,
+        centerTitle: true,
+        leading: const Icon(Icons.menu),
+        title: const Text('Home', style: TextStyle(fontSize: 18)),
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: 16),
+            child: Icon(Icons.account_circle, color: purple),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE5E5E5),
+                  border: Border.all(color: Colors.black54),
+                ),
+                child: const Column(
+                  children: [
+                    Text('FLASH SALE!!!', style: TextStyle(fontSize: 26)),
+                    Text('for a limited time only'),
+                    Text('\$1000 only', style: TextStyle(fontSize: 26)),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+              const Icon(Icons.pedal_bike, size: 110),
+            ],
+          ),
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        backgroundColor: grey,
+        elevation: 0,
+        shape: const CircleBorder(),
+        child: const Icon(Icons.add_circle_outline),
+      ),
+      bottomNavigationBar: Container(
+        color: grey,
+        child: const SafeArea(
+          top: false,
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: 12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Icon(Icons.account_circle, color: purple),
+                Icon(Icons.home_outlined),
+                Icon(Icons.search),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
